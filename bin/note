@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cmd="${1:-}"; shift || true
+case "$cmd" in
+  add|list|delete) echo "not implemented yet" >&2; exit 1 ;;
+  *) echo "usage: note {add|list|delete}" >&2; exit 1 ;;
+esac
