@@ -11,8 +11,17 @@ cmd_add() {
   echo "Added note $hash"
 }
 
+cmd_list() {
+  [ -d "$DB_DIR" ] || { echo "No notes."; return; }
+  for f in "$DB_DIR"/*; do
+    [ -e "$f" ] || continue
+    echo "$(basename "$f")  $(cat "$f")"
+  done
+}
+
 cmd="${1:-}"; shift || true
 case "$cmd" in
-  add) cmd_add "$@" ;;
+  add)  cmd_add "$@" ;;
+  list) cmd_list ;;
   *) echo "not implemented" >&2; exit 1 ;;
 esac
